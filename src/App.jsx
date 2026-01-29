@@ -191,11 +191,15 @@ const MusicPlayer = () => {
   };
 
   const handleTimeUpdate = () => {
-    setCurrentTime(audioRef.current.currentTime);
+    if (audioRef.current) {
+      setCurrentTime(audioRef.current.currentTime);
+    }
   };
 
   const handleLoadedMetadata = () => {
-    setDuration(audioRef.current.duration);
+    if (audioRef.current) {
+      setDuration(audioRef.current.duration);
+    }
   };
 
   const handleSeek = (e) => {
@@ -256,7 +260,7 @@ const MusicPlayer = () => {
           <input
             type="range"
             min="0"
-            max={duration}
+            max={duration || 0}
             value={currentTime}
             onChange={handleRangeChange}
             className="w-full h-1 bg-white/10 rounded-lg appearance-none cursor-pointer accent-[#0052FF]"
@@ -487,7 +491,7 @@ const App = () => {
             <div className="absolute inset-0 bg-[#0052FF] rounded-full blur-[80px] opacity-20 group-hover:opacity-40 transition-opacity"></div>
             <div className="w-32 h-32 md:w-40 md:h-40 rounded-full p-1 bg-gradient-to-b from-white/20 to-transparent relative z-10">
               <div className="w-full h-full rounded-full overflow-hidden bg-black">
-                <img src="public/Gemini_Generated_Image_aknxw8aknxw8aknx.jpg.png" alt="Creo" className="w-full h-full object-cover opacity-90 group-hover:scale-110 transition-transform duration-700" />
+                <img src="/Gemini_Generated_Image_aknxw8aknxw8aknx.jpg.png" alt="Creo" className="w-full h-full object-cover opacity-90 group-hover:scale-110 transition-transform duration-700" />
               </div>
             </div>
             <div className="absolute -right-12 top-1/2 -translate-y-1/2 bg-[#1a1a1a] px-4 py-2 rounded-xl border border-white/10 shadow-xl hidden md:block animate-bounce">
